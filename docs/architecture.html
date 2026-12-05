@@ -215,6 +215,7 @@ scores    ++id, round_id, player_id, score, data_json</code></pre>
   </table>
 </div>
 <p><code>.github/workflows/test.yml</code> runs lint, unit, build and e2e on every pull request and push to <code>main</code>, plus the visual suite inside the same container image used locally, so baselines match.</p>
+<p><code>.forgejo/workflows/test.yml</code> is a copy for Forgejo, where pull requests are opened now. It runs on devbox's runner (<code>devbox-home</code>), and uses Forgejo's <code>upload-artifact</code> action. Change both files together; <code>tests/unit/ci.test.ts</code> checks the image tag in each.</p>
 
 <h2 id="deployment">Deployment</h2>
 <p><code>.github/workflows/deploy.yml</code> builds on every push to <code>main</code> and publishes <code>dist/</code> to GitHub Pages (Settings → Pages → Source: GitHub Actions).</p>
