@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run Playwright inside the official container image that matches the
 # installed @playwright/test version, so screenshots render the same fonts
-# locally and in CI (.github/workflows/test.yml uses the same image).
+# locally and in CI (.forgejo/workflows/test.yml uses the same image).
 #
 #   sh scripts/playwright-container.sh tests/visual [playwright args...]
 #
