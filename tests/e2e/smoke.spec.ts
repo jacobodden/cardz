@@ -936,7 +936,7 @@ for (const [gameSlug, label] of [
 
 test('mobile: seven long names truncate inside their cards', async ({ page }) => {
   const players = [
-    'Bartholomew-Maximilian-Fitzgerald',
+    'Bartholomew-Maximilian-Fitzgerald-Montgomery',
     'Christopher-Alexander',
     'Anastasia',
     'Dmitri',
