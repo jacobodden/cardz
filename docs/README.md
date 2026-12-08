@@ -17,6 +17,7 @@ Scorekeeping for card games.
 
 ## Project
 
+- [Plan](plan.md): supported games and the todo list
 - [Design history](https://devbox.dwelf-daggertooth.ts.net:9443/jodden/cardz/wiki/Design-History) (wiki)
 
 ## Planning notes
