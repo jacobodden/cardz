@@ -1,15 +1,15 @@
 # cardz
 
 A card-game score keeper: a local-first PWA (Vite, React 19, Tailwind 4, Dexie) on GitHub
-Pages under `/cardz/`. No server, no sync, no sign-in. `docs/architecture.html` is the
+Pages under `/cardz/`. No server, no sync, no sign-in. `docs/architecture.md` is the
 overview: stack, source layout, routes, the Dexie schema, the `CardGame` hooks, themes, PWA,
 scripts, CI and deployment. Read it before you change an area you don't know.
 
-Card game rules (HTML; read them as text):
-- @docs/games/up-and-down.html
-- @docs/games/pay-me.html
-- @docs/games/high-score.html
-- @docs/games/low-score.html
+Card game rules:
+- @docs/games/up-and-down.md
+- @docs/games/pay-me.md
+- @docs/games/high-score.md
+- @docs/games/low-score.md
 
 Work in a `wt` worktree on a `claude/<ticket>-<type>-<desc>` branch and open a PR
 (`~/development/CLAUDE.md`).
@@ -59,18 +59,19 @@ entry is what shows the "Cardz updated" toast.
   change. Restore those.
 
 ## Docs
-Docs are HTML on the Worn Hoodie docs kit, with the nav in `docs/docs.json`. The kit in
-`docs/assets/` is a copy: never edit it (`docs-sync kit` updates it). Edit only between a
-page's `docs:content` markers, then run `docs-sync` and `docs-sync --check`. No Markdown
-under `docs/`; `README.md` is a short stub that links to them.
+Docs are Markdown in `docs/`, with the contents in `docs/README.md`. They are the spec for
+the code: change them in the same pull request as the code they describe. History and
+research are in the Forgejo wiki, cloned at `cardz/wiki/` next to the worktrees
+(`git clone https://devbox.dwelf-daggertooth.ts.net:9443/jodden/cardz.wiki.git wiki`).
+Which page goes where: devbox-home issue #6. Written text uses ASCII punctuation (Worn
+Hoodie, Writing: Characters).
 - When you add a game, add its rules page under `docs/games/`: link it from
-  `docs/games/index.html`, add it to the Games group in `docs/docs.json`, and list it in
-  `README.md`.
-- `docs/design-history/index.html` is generated. Edit the template in
-  `tests/design-history/gallery.ts` (it rewrites only the content block), then run
-  `npm run design:index` and `docs-sync`.
-- The planning notes keep their original layouts in a `.legacy` wrapper, recoloured to kit
-  tokens. New write-ups use the kit's components.
+  `docs/games/index.md` and `docs/README.md`, and list it in `README.md`.
+- The wiki page `Design-History` is generated. Edit the template in
+  `tests/design-history/gallery.ts`, run `npm run design:index` (or `npm run
+  design:capture` for a new milestone), then commit and push in `cardz/wiki/`. The wiki has
+  no pull requests: look at the page before you push.
+- The planning notes in the wiki are a record. Do not change them; write a new page.
 
 ## Claude Code commands
 Suggest these to the user when the moment fits. Claude can start `/wrapup`, `/code-review`,

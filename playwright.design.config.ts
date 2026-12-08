@@ -6,8 +6,8 @@ import baseConfig from './playwright.config'
  *
  *   npm run design:capture
  *
- * The capture spec writes dated JPEGs and regenerates
- * docs/design-history/index.html. It is intentionally excluded from the
+ * The capture spec writes dated JPEGs and Design-History.md into the wiki
+ * clone (cardz/wiki/, or CARDZ_WIKI). It is intentionally excluded from the
  * normal test run and from CI.
  */
 export default defineConfig({

@@ -8,7 +8,7 @@ import {
   submitPointsRound,
   submitUpAndDownRound,
 } from '../helpers/app'
-import { GALLERY_ROOT, writeGalleryIndex } from './gallery'
+import { GALLERY_ROOT, WIKI_ROOT, requireWiki, writeGalleryIndex } from './gallery'
 
 const BASE_URL = 'http://127.0.0.1:4173'
 const OUT_ROOT = GALLERY_ROOT
@@ -37,6 +37,7 @@ const THEMES = ['light', 'dark'] as const
 test.setTimeout(180_000)
 
 test('capture current design history', async ({ browser }) => {
+  requireWiki()
   fs.mkdirSync(OUT_DIR, { recursive: true })
 
   for (const theme of THEMES) {
@@ -133,7 +134,7 @@ test('capture current design history', async ({ browser }) => {
     }
   }
 
-  writeGalleryIndex(OUT_ROOT)
+  writeGalleryIndex(WIKI_ROOT)
 })
 
 async function capture(
